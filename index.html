@@ -1,0 +1,783 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pressure Wash 911 Inc. | Pressure washing for homes, businesses and restaurants</title>
+<meta name="description" content="Owner-run pressure washing for homes, businesses and restaurants in Northern Virginia. Over 12 years in business. Free, straight quotes.">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@500;700&family=IBM+Plex+Serif:wght@400;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#fdf8f0; --green:#2d5a47; --dark:#1f4535; --blue:#a5c4d4;
+  --sage:#e4f0d3; --lav:#dcd9ff; --gray:#e8eae2; --text:#364a40; --line:#d9d4c7;
+  --focus:#2f6f8f;
+  --serif:'IBM Plex Serif',Georgia,serif; --sans:'IBM Plex Sans',Arial,sans-serif; --display:'Playfair Display',Georgia,serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--text);font-family:var(--serif);font-size:17px;line-height:1.65}
+h1,h2,h3{font-family:var(--sans);font-weight:700;color:var(--green);line-height:1.15;margin:0}
+p{margin:0}
+a{color:inherit}
+img,svg{display:block}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+.svg-defs{position:absolute;width:0;height:0;overflow:hidden}
+
+/* buttons */
+.btn{display:inline-block;font-family:var(--sans);font-weight:700;font-size:17px;line-height:1.2;text-decoration:none;
+  padding:13px 22px;border-radius:8px;border:1.5px solid var(--green);background:var(--green);color:#fff;cursor:pointer;
+  transition:background-color .2s ease,color .2s ease}
+.btn:hover{background:var(--dark)}
+.btn.outline{background:transparent;color:var(--green)}
+.btn.outline:hover{background:var(--green);color:#fff}
+.btn.small{padding:9px 16px;font-size:16px}
+
+/* header */
+.site-header{position:sticky;top:0;z-index:50;background:var(--cream);border-bottom:1px solid var(--line)}
+.site-header .wrap{display:flex;align-items:center;justify-content:space-between;min-height:68px;gap:16px}
+.brand{display:block;text-decoration:none;font-family:var(--sans);font-weight:700;font-size:19px;color:var(--green)}
+.brand svg{width:22px;height:26px}
+.nav{display:flex;align-items:center;gap:28px}
+.nav a:not(.btn){font-family:var(--sans);font-weight:500;font-size:17px;text-decoration:none;color:var(--text)}
+.nav a:not(.btn):hover{color:var(--green);text-decoration:underline;text-underline-offset:5px}
+.menu-btn{display:none;background:none;border:1px solid var(--line);border-radius:8px;width:44px;height:44px;cursor:pointer;color:var(--green);padding:0}
+.menu-btn svg{margin:auto}
+
+/* hero */
+.hero{-webkit-user-select:none;user-select:none;position:relative;min-height:640px;background:var(--blue);overflow:hidden;display:flex;align-items:center;padding:56px max(24px,calc((100% - 1120px)/2))}
+.bubbles{position:absolute;inset:0;width:100%;height:100%}
+.hero-card{position:relative;z-index:2;background:var(--cream);border:1px solid var(--line);border-radius:10px;padding:44px 40px;width:min(540px,100%);text-align:left}
+.hero-card h1{font-size:clamp(32px,3.8vw,50px);line-height:1.08;margin-bottom:18px}
+.hero-card p{font-size:18px;margin-bottom:28px}
+.hero-card .actions{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+.phone{font-family:var(--sans);font-weight:700;font-size:19px;color:var(--dark);text-decoration:none;border-bottom:3px solid #2f6f8f;padding-bottom:2px}
+.hero-words{position:absolute;z-index:1;right:calc(max(24px,(100% - 1120px)/2) + 24px);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;font-family:var(--sans);font-weight:700;text-transform:uppercase;font-size:min(150px,calc((100vw - 640px)/3.35));line-height:.92;letter-spacing:-.03em;color:#fff}
+.hero-words .w2{color:var(--sage)}
+.hero-words .w3{color:transparent;-webkit-text-stroke:3px #fff}
+.brand .n{color:#2f6f8f}
+.grime,.fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.grime{z-index:3;transition:opacity .5s ease}
+.grime.gone{opacity:0}
+.fx{z-index:4}
+.hint{position:absolute;z-index:5;left:50%;bottom:24px;transform:translateX(-50%);background:var(--green);color:#fff;font-family:var(--sans);
+  font-weight:500;font-size:16px;line-height:1.3;padding:9px 18px;border-radius:999px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .5s ease}
+.hint.show{opacity:1}
+
+/* sections */
+section{padding:88px 0}
+.reveal{}
+.js .reveal{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s ease}
+.js .reveal.in{opacity:1;transform:none}
+
+
+.stats{padding:0;background:var(--sage)}
+.stats-card{padding:96px 0}
+.stats-card p{font-family:var(--sans);font-weight:700;font-size:clamp(26px,3.4vw,40px);line-height:1.4;color:var(--dark);max-width:980px}
+.num{font-family:var(--display);font-weight:700;font-size:1.35em;line-height:1;color:var(--dark);text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:7px;text-decoration-color:#2f6f8f}
+.services-title{font-family:var(--display);font-size:clamp(34px,4.6vw,48px);text-align:left;color:var(--green)}
+.services-sub{text-align:left;margin:12px 0 48px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.svc{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden;max-width:600px}
+.svc-body{padding:24px 28px 28px}
+.ba{position:relative;aspect-ratio:16/10;overflow:hidden;touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none;--p:50%;border-bottom:1px solid var(--line)}
+.ba svg.layer{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.ba .dirty{clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+.ba .divider{position:absolute;top:0;bottom:0;left:var(--p);width:2px;margin-left:-1px;background:var(--cream);pointer-events:none}
+.ba .grip{position:absolute;top:50%;left:var(--p);width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:var(--cream);border:1px solid var(--line);display:grid;place-items:center;color:var(--green);pointer-events:none}
+.ba .tag{position:absolute;bottom:12px;background:var(--cream);color:var(--text);border:1px solid var(--line);border-radius:6px;font-family:var(--sans);font-weight:500;font-size:16px;line-height:1;padding:7px 11px;pointer-events:none}
+.ba .tag.b{left:12px}.ba .tag.a{right:12px}
+.svc h3{font-size:21px}
+.svc hr{border:0;border-top:1px solid var(--line);margin:12px 0}
+
+h2.left{font-size:clamp(30px,4vw,42px);margin-bottom:12px}
+.lead{max-width:640px;margin-bottom:40px}
+.svc-layout{display:grid;grid-template-columns:300px 1fr;gap:32px;align-items:start}
+.tablist{display:grid;gap:8px}
+.tab{font-family:var(--sans);font-weight:700;font-size:18px;line-height:1.3;text-align:left;color:var(--green);background:transparent;border:1px solid var(--line);border-radius:8px;padding:16px 18px;cursor:pointer;transition:background-color .2s ease,color .2s ease}
+.tab:hover{background:var(--sage)}
+.tab[aria-selected="true"]{background:var(--green);border-color:var(--green);color:#fff}
+.js .svc:not(.active){display:none}
+.svc.active{animation:swap .35s ease}
+@keyframes swap{from{opacity:0}to{opacity:1}}
+.svc h3{font-size:26px}
+.svc p{font-size:18px}
+.who-line{font-family:var(--display);font-weight:700;color:#6c8f7e;font-size:clamp(34px,5.6vw,70px);line-height:1.2}
+.word{display:inline-block;transition:color .25s ease,transform .25s ease-out}
+.word.hot{transform:translateY(-5px)}
+
+.why-head{margin-bottom:40px}
+.card{border-radius:10px;padding:34px 30px}
+.card h3{font-size:23px;margin-bottom:10px}
+.card.sage{background:var(--sage)}.card.lav{background:var(--lav)}.card.white{background:#fff;border:1px solid var(--line)}
+.card p{color:var(--text)}
+
+/* contact */
+.contact{background:var(--green);color:#fff;padding:96px 0}
+.contact h2{color:#fff;font-size:clamp(32px,4.4vw,46px);margin-bottom:18px}
+.contact .cols{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+.contact p{color:#fff}
+.lines{margin-top:28px;display:grid;gap:12px}
+.lines div{display:grid;grid-template-columns:110px 1fr;gap:8px}
+.lines dt,.lines .k{font-family:var(--sans);font-weight:700}
+.lines a{color:#fff;text-underline-offset:3px}
+form{display:grid;gap:16px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label{display:grid;gap:6px;font-family:var(--sans);font-weight:500;font-size:16px}
+input,select,textarea{width:100%;font:inherit;font-family:var(--serif);font-size:17px;color:#fff;background:transparent;border:1px solid #9cc7ae;border-radius:6px;padding:12px 14px}
+input::placeholder,textarea::placeholder{color:#cfe3d6;opacity:1}
+select option{color:var(--dark);background:#fff}
+textarea{min-height:130px;resize:vertical}
+.contact :focus-visible{outline-color:#fff}
+.contact .submit{background:var(--dark);border:1px solid #9cc7ae;color:#fff;justify-self:start}
+.contact .submit:hover{background:#163428}
+.form-error{color:#fff;font-family:var(--sans);font-weight:500;border:1px solid #9cc7ae;border-radius:6px;padding:12px 14px}
+.thanks{display:none;font-family:var(--sans);font-weight:700;font-size:22px;border:1px solid #9cc7ae;border-radius:8px;padding:28px}
+.thanks.show{display:block}
+
+footer{background:var(--cream);border-top:1px solid var(--line);padding:44px 0}
+footer .wrap{display:grid;grid-template-columns:1fr 1fr 1fr;gap:32px;font-size:16px}
+.fname{font-family:var(--sans);font-weight:700;font-size:20px;color:var(--green)}
+footer .right{text-align:right}
+footer a{text-underline-offset:3px}
+
+.callbar{display:none}
+
+@media (max-width:880px){
+  section{padding:60px 0}
+  .menu-btn{display:block}
+  .nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--cream);border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:0;padding:8px 20px 20px}
+  .nav.open{display:flex}
+  .nav a:not(.btn){padding:14px 0;border-bottom:1px solid var(--line)}
+  .nav .btn{margin-top:16px;text-align:center}
+  .hero{flex-direction:column;align-items:stretch;min-height:0;gap:28px;padding:28px 18px 56px}
+  .hero-card{padding:28px 22px;width:100%}
+  .hero-words{position:static;transform:none;font-size:clamp(52px,19vw,120px)}
+  .stats-card{padding:56px 0}
+  .grid3,.contact .cols{grid-template-columns:1fr}
+  .svc-layout{grid-template-columns:1fr;gap:16px}
+  .tablist{display:flex;overflow-x:auto;gap:8px;padding-bottom:4px}
+  .tab{flex:0 0 auto;white-space:nowrap}
+  .contact .cols{gap:40px}
+  .contact{padding:64px 0}
+  .row2{grid-template-columns:1fr}
+  .lines div{grid-template-columns:1fr;gap:0}
+  footer .wrap{grid-template-columns:1fr}
+  footer .right{text-align:left}
+  footer{padding-bottom:96px}
+  .callbar{display:block;position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--green);color:#fff;text-align:center;text-decoration:none;
+    font-family:var(--sans);font-weight:700;font-size:18px;padding:16px 12px;border-top:1px solid var(--dark)}
+  .hint{white-space:normal;text-align:center;width:max-content;max-width:calc(100% - 32px)}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js .reveal{opacity:1;transform:none;transition:none}
+  .word,.grime,.btn,.hint,.tab{transition:none}
+  .svc.active{animation:none}
+}
+</style>
+</head>
+<body>
+
+<!-- Hidden SVG: shared filters, patterns and scene art. Scenes are 1000x690. -->
+<svg class="svg-defs" aria-hidden="true" focusable="false" width="0" height="0">
+  <defs>
+    <filter id="grit" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" seed="7" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0.20  0 0 0 0 0.15  0 0 0 0 0.10  1.7 0 0 0 -0.62"/>
+    </filter>
+    <filter id="blur24" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="24"/></filter>
+    <filter id="blur3" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3"/></filter>
+
+    <pattern id="p-boards" width="100" height="46" patternUnits="userSpaceOnUse">
+      <rect width="100" height="46" fill="#cfd9df"/><rect y="42" width="100" height="4" fill="#aebcc6"/><rect y="40" width="100" height="2" fill="#dfe7eb"/>
+    </pattern>
+    <pattern id="p-deck" width="250" height="690" patternUnits="userSpaceOnUse">
+      <rect width="122" height="690" fill="#a97a4e"/><rect x="122" width="6" height="690" fill="#4a321f"/>
+      <rect x="128" width="116" height="690" fill="#93653c"/><rect x="244" width="6" height="690" fill="#4a321f"/>
+    </pattern>
+    <pattern id="p-brick" width="160" height="80" patternUnits="userSpaceOnUse">
+      <rect width="160" height="80" fill="#ddd6ca"/>
+      <rect x="3" y="3" width="72" height="34" fill="#a8553f"/><rect x="83" y="3" width="72" height="34" fill="#bc684d"/>
+      <rect x="43" y="43" width="72" height="34" fill="#9a4a38"/><rect x="123" y="43" width="37" height="34" fill="#b05a45"/><rect x="0" y="43" width="35" height="34" fill="#b05a45"/>
+    </pattern>
+    <pattern id="p-tile" width="100" height="100" patternUnits="userSpaceOnUse">
+      <rect width="100" height="100" fill="#c9d3d9"/><rect x="3" y="3" width="94" height="94" fill="#9fb2bd"/>
+    </pattern>
+
+    <symbol id="sc-concrete" viewBox="0 0 1000 690">
+      <rect width="1000" height="690" fill="#c6c8c4"/>
+      <rect x="250" width="250" height="230" fill="#c1c3bf"/><rect x="750" y="460" width="250" height="230" fill="#cbcdc9"/><rect y="230" width="250" height="230" fill="#cacbc7"/>
+      <g stroke="#a3a6a0" stroke-width="4" fill="none"><path d="M250 0V690M500 0V690M750 0V690M0 230H1000M0 460H1000"/></g>
+    </symbol>
+    <symbol id="sc-driveway" viewBox="0 0 1000 690">
+      <use href="#sc-concrete" width="1000" height="690"/>
+      <path d="M120 230 L170 300 L150 360 L215 430 L205 460" stroke="#8f928c" stroke-width="2" fill="none"/>
+      <path d="M620 460 L660 520 L640 570 L700 640" stroke="#8f928c" stroke-width="1.5" fill="none"/>
+    </symbol>
+    <symbol id="sc-parking" viewBox="0 0 1000 690">
+      <use href="#sc-concrete" width="1000" height="690"/>
+      <g fill="#f4f4f1"><rect x="96" y="40" width="10" height="470"/><rect x="296" y="40" width="10" height="470"/><rect x="496" y="40" width="10" height="470"/><rect x="696" y="40" width="10" height="470"/><rect x="896" y="40" width="10" height="470"/></g>
+      <rect y="580" width="1000" height="110" fill="#d8d9d4"/><rect y="574" width="1000" height="8" fill="#a3a6a0"/>
+      <rect y="598" width="1000" height="10" fill="#e0b826"/><rect y="618" width="1000" height="10" fill="#e0b826"/>
+    </symbol>
+    <symbol id="sc-siding" viewBox="0 0 1000 690">
+      <rect width="1000" height="690" fill="url(#p-boards)"/>
+      <rect x="548" y="138" width="264" height="324" fill="#fff"/><rect x="568" y="158" width="224" height="284" fill="#8fb0c2"/>
+      <g fill="#fff"><rect x="675" y="158" width="10" height="284"/><rect x="568" y="295" width="224" height="10"/></g>
+      <rect x="536" y="462" width="288" height="16" fill="#f1f1ee"/>
+    </symbol>
+    <symbol id="sc-deck" viewBox="0 0 1000 690">
+      <rect width="1000" height="690" fill="url(#p-deck)"/>
+      <g fill="none" stroke="#5c3d22" stroke-opacity=".45" stroke-width="2">
+        <path d="M40 0C55 120 25 240 42 360S30 580 46 690"/><path d="M90 0C75 140 105 260 88 400S100 600 84 690"/>
+        <path d="M170 0C185 110 155 250 172 380S160 590 176 690"/><path d="M215 0C200 160 228 280 212 420S224 610 210 690"/>
+        <path d="M300 0C316 120 286 250 302 370S292 590 306 690"/><path d="M340 0C326 150 352 270 338 410S350 600 336 690"/>
+        <path d="M420 0C434 130 408 240 424 380S414 580 428 690"/><path d="M465 0C452 140 478 280 462 420S474 600 460 690"/>
+        <path d="M550 0C564 110 536 250 552 390S542 590 556 690"/><path d="M590 0C576 150 602 270 588 410S600 610 586 690"/>
+        <path d="M670 0C684 120 658 250 674 380S664 590 678 690"/><path d="M715 0C702 150 728 270 712 420S724 600 710 690"/>
+        <path d="M800 0C814 120 786 240 802 380S792 580 806 690"/><path d="M840 0C826 140 852 280 838 410S850 610 836 690"/>
+        <path d="M920 0C934 130 908 250 924 390S914 590 928 690"/><path d="M965 0C952 150 978 270 962 420S974 600 960 690"/>
+      </g>
+    </symbol>
+    <symbol id="sc-pavers" viewBox="0 0 1000 690">
+      <rect width="1000" height="690" fill="url(#p-brick)"/>
+    </symbol>
+    <symbol id="sc-kitchen" viewBox="0 0 1000 690">
+      <rect width="1000" height="690" fill="url(#p-tile)"/>
+      <circle cx="500" cy="345" r="62" fill="#6f808b"/><circle cx="500" cy="345" r="50" fill="#566670"/>
+      <g stroke="#6f808b" stroke-width="6"><path d="M458 345H542M500 303V387M470 315L530 375M530 315L470 375"/></g>
+    </symbol>
+    <symbol id="grime" viewBox="0 0 1000 690">
+      <rect width="1000" height="690" fill="#5c4d38" opacity=".2"/>
+      <g filter="url(#blur24)" fill="#4a3626" opacity=".5">
+        <ellipse cx="170" cy="150" rx="150" ry="80"/><ellipse cx="620" cy="520" rx="210" ry="100"/><ellipse cx="880" cy="170" rx="110" ry="130"/><ellipse cx="330" cy="610" rx="140" ry="60"/>
+      </g>
+      <g filter="url(#blur24)" fill="#667536" opacity=".45">
+        <ellipse cx="60" cy="560" rx="130" ry="120"/><ellipse cx="520" cy="80" rx="170" ry="60"/><ellipse cx="940" cy="520" rx="100" ry="130"/><ellipse cx="420" cy="330" rx="90" ry="70"/>
+      </g>
+      <g filter="url(#blur3)" fill="#2e2a26" opacity=".3">
+        <rect x="180" y="260" width="520" height="34" transform="rotate(-18 440 277)"/><rect x="260" y="330" width="520" height="34" transform="rotate(-18 520 347)"/><rect x="560" y="60" width="380" height="28" transform="rotate(24 750 74)"/>
+      </g>
+      <rect width="1000" height="690" filter="url(#grit)"/>
+      <g fill="#3b3631" opacity=".8"><circle cx="230" cy="470" r="7"/><circle cx="740" cy="300" r="6"/><circle cx="410" cy="180" r="5"/><circle cx="860" cy="600" r="8"/><circle cx="110" cy="330" r="5"/><circle cx="640" cy="650" r="6"/></g>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Pressure Wash 911 Inc. home">Pressure Wash <span class="n">911</span> Inc.
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav" aria-label="Menu">
+      <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 6h16M3 11h16M3 16h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+      <a class="btn small" href="#contact">Free quote</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero" id="hero">
+    <svg class="bubbles" viewBox="0 0 1120 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <path d="M0 0H560C520 54 430 40 350 86S150 122 0 84Z" fill="#b9d3df"/>
+      <path d="M640 0H1120V120C1040 150 980 80 900 96S720 70 640 0Z" fill="#b2cedb"/>
+      <path d="M0 420C120 372 250 470 400 428S690 376 830 424S1040 468 1120 410V560H0Z" fill="#93b7ca"/>
+      <path d="M0 486C150 440 260 530 430 488S700 450 860 494S1050 520 1120 476V560H0Z" fill="#7da5bb"/>
+      <g fill="none" stroke="#fff" stroke-linecap="round">
+        <path d="M0 420C120 372 250 470 400 428S690 376 830 424S1040 468 1120 410" stroke-width="3" stroke-opacity=".55"/>
+        <path d="M0 486C150 440 260 530 430 488S700 450 860 494S1050 520 1120 476" stroke-width="2.5" stroke-opacity=".4"/>
+        <path d="M790 500L1100 300" stroke-width="12" stroke-opacity=".3"/>
+        <path d="M850 540L1110 380" stroke-width="7" stroke-opacity=".35"/>
+        <path d="M720 520L930 392" stroke-width="4" stroke-opacity=".4"/>
+        <path d="M60 330C140 300 190 340 270 310" stroke-width="3" stroke-opacity=".35"/>
+        <path d="M120 360C190 340 230 366 300 346" stroke-width="2" stroke-opacity=".3"/>
+      </g>
+      <g fill="#fff" fill-opacity=".55">
+        <circle cx="1104" cy="292" r="7"/><circle cx="1086" cy="270" r="4"/><circle cx="1112" cy="320" r="3.5"/><circle cx="1070" cy="298" r="3"/>
+        <circle cx="940" cy="384" r="4"/><circle cx="960" cy="366" r="2.5"/><circle cx="150" cy="80" r="5"/><circle cx="200" cy="52" r="3"/><circle cx="880" cy="60" r="5"/><circle cx="930" cy="38" r="3"/>
+      </g>
+      <g fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2">
+        <circle cx="90" cy="240" r="34"/><circle cx="170" cy="190" r="16"/><circle cx="60" cy="420" r="26"/><circle cx="430" cy="360" r="14"/><circle cx="1040" cy="190" r="42"/><circle cx="980" cy="250" r="14"/>
+      </g>
+    </svg>
+    <div class="hero-card">
+      <h1>Pressure washing for homes, businesses and restaurants</h1>
+      <p>Driveways, siding, decks, parking lots, restaurant kitchens and more. Family-owned and run by the owner himself for over 12 years.</p>
+      <div class="actions">
+        <a class="btn" href="#contact">Get a free quote</a>
+        <a class="phone" href="tel:+17038695957">571-244-1265</a>
+      </div>
+    </div>
+    <div class="hero-words" aria-hidden="true"><span class="w1">Clean.</span><span class="w2">Fresh.</span><span class="w3">New.</span></div>
+    <div class="hint" id="hint" role="status">Wipe the grime away with your mouse or finger</div>
+  </div>
+
+  <section class="stats reveal" aria-label="By the numbers">
+    <div class="wrap">
+      <div class="stats-card">
+        <!-- Owner says at least a couple thousand washes, many at the same locations, so the figure counts washes and not addresses -->
+        <p>In more than <span class="num" data-target="12">12</span> years, we've completed over <span class="num" data-target="2000">2,000</span> washes for homes, businesses and restaurants, using machines that put out <span class="num" data-target="3500">3,500</span> PSI. The owner still does most of the cleaning himself.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="reveal">
+        <h2 class="services-title">Expert cleaning services</h2>
+        <p class="services-sub">Pick a service, then drag the handle to compare before and after</p>
+      </div>
+      <!-- DRAFT: service descriptions need the owner's confirmation -->
+      <div class="svc-layout reveal">
+        <div class="tablist" role="tablist" aria-orientation="vertical" aria-label="Services">
+<button class="tab" role="tab" type="button" id="tab0" aria-controls="panel0" aria-selected="true" tabindex="0">Homes and siding</button>
+<button class="tab" role="tab" type="button" id="tab1" aria-controls="panel1" aria-selected="false" tabindex="-1">Driveways and walkways</button>
+<button class="tab" role="tab" type="button" id="tab2" aria-controls="panel2" aria-selected="false" tabindex="-1">Decks and fences</button>
+<button class="tab" role="tab" type="button" id="tab3" aria-controls="panel3" aria-selected="false" tabindex="-1">Patios and pavers</button>
+<button class="tab" role="tab" type="button" id="tab4" aria-controls="panel4" aria-selected="false" tabindex="-1">Parking lots and storefronts</button>
+<button class="tab" role="tab" type="button" id="tab5" aria-controls="panel5" aria-selected="false" tabindex="-1">Restaurants and kitchens</button>
+        </div>
+        <div class="panels">
+<article class="svc" role="tabpanel" id="panel0" aria-labelledby="tab0">
+          <div class="ba" role="slider" tabindex="0" aria-label="Homes and siding, before and after comparison" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+            <svg class="layer" viewBox="0 0 1000 690" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#sc-siding"/></svg>
+            <svg class="layer dirty" viewBox="0 0 1000 690" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#sc-siding"/><use href="#grime"/></svg>
+            <div class="divider"></div>
+            <div class="grip"><svg width="22" height="14" viewBox="0 0 22 14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 2 2 7l5 5M15 2l5 5-5 5"/></svg></div>
+            <span class="tag b">Before</span><span class="tag a">After</span>
+          </div>
+          <div class="svc-body"><h3>Homes and siding</h3><hr><p>Gentle washing for vinyl, brick and stucco. Dirt, algae and mildew come off without harming your paint or trim.</p></div>
+        </article>
+<article class="svc" role="tabpanel" id="panel1" aria-labelledby="tab1">
+          <div class="ba" role="slider" tabindex="0" aria-label="Driveways and walkways, before and after comparison" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+            <svg class="layer" viewBox="0 0 1000 690" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#sc-driveway"/></svg>
+            <svg class="layer dirty" viewBox="0 0 1000 690" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#sc-driveway"/><use href="#grime"/></svg>
+            <div class="divider"></div>
+            <div class="grip"><svg width="22" height="14" viewBox="0 0 22 14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 2 2 7l5 5M15 2l5 5-5 5"/></svg></div>
+            <span class="tag b">Before</span><span class="tag a">After</span>
+          </div>
+          <div class="svc-body"><h3>Driveways and walkways</h3><hr><p>Oil spots, tire marks and years of buildup come off concrete, so the surface looks newer and is safer to walk on.</p></div>
+        </article>
+<article class="svc" role="tabpanel" id="panel2" aria-labelledby="tab2">
+          <div class="ba" role="slider" tabindex="0" aria-label="Decks and fences, before and after comparison" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+            <svg class="layer" viewBox="0 0 1000 690" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#sc-deck"/></svg>
+            <svg class="layer dirty" viewBox="0 0 1000 690" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#sc-deck"/><use href="#grime"/></svg>
+            <div class="divider"></div>
+            <div class="grip"><svg width="22" height="14" viewBox="0 0 22 14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 2 2 7l5 5M15 2l5 5-5 5"/></svg></div>
+            <span class="tag b">Before</span><span class="tag a">After</span>
+          </div>
+          <div class="svc-body"><h3>Decks and fences</h3><hr><p>The right pressure for wood, so the grain gets clean and the boards stay undamaged. A good start before sealing or staining.</p></div>
+        </article>
+<article class="svc" role="tabpanel" id="panel3" aria-labelledby="tab3">
+          <div class="ba" role="slider" tabindex="0" aria-label="Patios and pavers, before and after comparison" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+            <svg class="layer" viewBox="0 0 1000 690" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#sc-pavers"/></svg>
+            <svg class="layer dirty" viewBox="0 0 1000 690" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#sc-pavers"/><use href="#grime"/></svg>
+            <div class="divider"></div>
+            <div class="grip"><svg width="22" height="14" viewBox="0 0 22 14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 2 2 7l5 5M15 2l5 5-5 5"/></svg></div>
+            <span class="tag b">Before</span><span class="tag a">After</span>
+          </div>
+          <div class="svc-body"><h3>Patios and pavers</h3><hr><p>Moss, weeds and stains between pavers, cleaned away so the stone looks like it did when it was new.</p></div>
+        </article>
+<article class="svc" role="tabpanel" id="panel4" aria-labelledby="tab4">
+          <div class="ba" role="slider" tabindex="0" aria-label="Parking lots and storefronts, before and after comparison" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+            <svg class="layer" viewBox="0 0 1000 690" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#sc-parking"/></svg>
+            <svg class="layer dirty" viewBox="0 0 1000 690" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#sc-parking"/><use href="#grime"/></svg>
+            <div class="divider"></div>
+            <div class="grip"><svg width="22" height="14" viewBox="0 0 22 14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 2 2 7l5 5M15 2l5 5-5 5"/></svg></div>
+            <span class="tag b">Before</span><span class="tag a">After</span>
+          </div>
+          <div class="svc-body"><h3>Parking lots and storefronts</h3><hr><p>Gum, grease and grime on the lot and the sidewalk by your door, so customers walk into a clean entrance.</p></div>
+        </article>
+<article class="svc" role="tabpanel" id="panel5" aria-labelledby="tab5">
+          <div class="ba" role="slider" tabindex="0" aria-label="Restaurants and kitchens, before and after comparison" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+            <svg class="layer" viewBox="0 0 1000 690" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#sc-kitchen"/></svg>
+            <svg class="layer dirty" viewBox="0 0 1000 690" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#sc-kitchen"/><use href="#grime"/></svg>
+            <div class="divider"></div>
+            <div class="grip"><svg width="22" height="14" viewBox="0 0 22 14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 2 2 7l5 5M15 2l5 5-5 5"/></svg></div>
+            <span class="tag b">Before</span><span class="tag a">After</span>
+          </div>
+          <div class="svc-body"><h3>Restaurants and kitchens</h3><hr><p>Drive-thrus, dumpster pads and exteriors, plus interior kitchen floors and walls. Work can be done at night after you close, so service is never interrupted.</p></div>
+        </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="reveal" style="padding-top:24px">
+    <div class="wrap">
+      <h2 class="left">Who we work for</h2>
+      <p class="lead" style="margin-bottom:28px;max-width:none">From a single driveway to a restaurant drive-thru, every job gets the same attention.</p>
+      <p class="who-line" id="who"><span class="word">Homeowners.</span> <span class="word">Restaurants.</span> <span class="word">Shops.</span> <span class="word">Landlords.</span> <span class="word">Property managers.</span> <span class="word">Offices.</span></p>
+    </div>
+  </section>
+
+  <section id="about" class="reveal">
+    <div class="wrap">
+      <div class="why-head">
+        <h2 class="left">Why people call us</h2>
+        <p>One person does the work, and most of his customers have stayed for years.</p>
+      </div>
+      <div class="grid3">
+        <div class="card sage"><h3>A family business</h3><p>Immigrant-owned and family-run. The owner worked in restaurant maintenance and saw floors and driveways that were not getting properly cleaned, which caused upkeep problems and a poor impression on customers. He started the business with one machine and has run it for more than twelve years.</p></div>
+        <!-- DRAFT: owner should confirm this claim -->
+        <div class="card lav"><h3>You talk to the owner</h3><p>When you call, you reach the person who runs the business. He does most of the cleaning himself, and he is not done until he is happy with the result.</p></div>
+        <div class="card white"><h3>Free, straight quotes</h3><p>We look at the job and tell you the price up front. No pressure and no surprises.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap cols">
+      <div>
+        <h2>Ready for a refresh?</h2>
+        <p>Tell us about the job and the owner will call you back with a free quote.</p>
+                <div class="lines">
+          <div><span class="k">Phone</span><a href="tel:+17038695957">571-244-1265</a></div>
+          <div><span class="k">Email</span><a href="mailto:pressurewash911inc@gmail.com">pressurewash911inc@gmail.com</a></div>
+          <div><span class="k">Service area</span><span>Northern Virginia</span></div>
+        </div>
+      </div>
+      <div>
+        <form id="quote" action="https://formspree.io/f/xljnobdk" method="POST" novalidate>
+          <input type="hidden" name="_subject" value="New quote request from the website">
+          <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+          <div class="row2">
+            <label>First name<input name="first" autocomplete="given-name" placeholder="First name" required></label>
+            <label>Last name<input name="last" autocomplete="family-name" placeholder="Last name"></label>
+          </div>
+          <div class="row2">
+            <label>Email<input type="email" name="email" autocomplete="email" placeholder="you@example.com"></label>
+            <label>Phone<input type="tel" name="phone" autocomplete="tel" placeholder="703-000-0000"></label>
+          </div>
+          <label>Service type
+            <select name="service">
+              <option>House or siding</option><option>Driveway, patio or walkway</option><option>Deck or fence</option>
+              <option>Parking lot or storefront</option><option>Restaurant exterior</option><option>Restaurant kitchen deep cleaning</option><option>Something else</option>
+            </select>
+          </label>
+          <label>Message<textarea name="message" placeholder="Tell us about the job"></textarea></label>
+          <p class="form-error" id="formError" role="alert" hidden></p>
+          <button class="btn submit" type="submit">Submit</button>
+        </form>
+        <div class="thanks" id="thanks" role="status" tabindex="-1">Thanks, we got it. We'll call you back soon.</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><div class="fname">Pressure Wash 911 Inc</div></div>
+    <div>
+      <div>571-244-1265</div>
+      <div>pressurewash911inc@gmail.com</div>
+    </div>
+    <div class="right">
+      <div>&copy; <span id="yr">2026</span> Pressure Wash 911 Inc</div>
+      <div>Immigrant-owned and family-run</div>
+    </div>
+  </div>
+</footer>
+
+<a class="callbar" href="tel:+17038695957">Call 571-244-1265</a>
+
+<script>
+(function(){
+  'use strict';
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $ = function(s,r){return (r||document).querySelector(s)};
+  var $$ = function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+  var hasIO = 'IntersectionObserver' in window;
+
+  $('#yr').textContent = new Date().getFullYear();
+
+  /* mobile menu */
+  var menuBtn = $('#menuBtn'), nav = $('#nav');
+  menuBtn.addEventListener('click', function(){
+    var open = nav.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', open);
+  });
+  $$('a', nav).forEach(function(a){a.addEventListener('click', function(){
+    nav.classList.remove('open'); menuBtn.setAttribute('aria-expanded','false');
+  });});
+  document.addEventListener('keydown', function(e){
+    if(e.key==='Escape' && nav.classList.contains('open')){nav.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');menuBtn.focus();}
+  });
+
+  /* fade up on scroll */
+  var reveals = $$('.reveal');
+  if(hasIO){
+    var rio = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){e.target.classList.add('in'); rio.unobserve(e.target);} });
+    },{threshold:0.12, rootMargin:'0px 0px -4% 0px'});
+    reveals.forEach(function(r){rio.observe(r)});
+  } else reveals.forEach(function(r){r.classList.add('in')});
+
+  /* counters */
+  var nums = $$('.num');
+  function ease(t){return 1-Math.pow(1-t,3)}
+  function count(el){
+    var target = +el.dataset.target, start = performance.now(), dur = 1800;
+    (function tick(now){
+      var t = Math.min((now-start)/dur,1);
+      el.textContent = Math.round(target*ease(t)).toLocaleString('en-US');
+      if(t<1) requestAnimationFrame(tick);
+    })(start);
+  }
+  if(hasIO && !reduce){
+    nums.forEach(function(n){n.textContent='0'});
+    var nio = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ nums.forEach(count); nio.disconnect(); } });
+    },{threshold:0.5});
+    nio.observe($('.stats-card'));
+  }
+
+  /* service menu */
+  var tabs = $$('.tab'), panels = $$('.svc');
+  function pick(i, focus){
+    tabs.forEach(function(t,k){
+      var on = k===i;
+      t.setAttribute('aria-selected', on);
+      t.tabIndex = on?0:-1;
+      panels[k].classList.toggle('active', on);
+    });
+    if(focus) tabs[i].focus();
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener('click', function(){pick(i)});
+    t.addEventListener('keydown', function(e){
+      var n = {ArrowDown:i+1,ArrowRight:i+1,ArrowUp:i-1,ArrowLeft:i-1,Home:0,End:tabs.length-1}[e.key];
+      if(n===undefined) return;
+      e.preventDefault(); pick((n+tabs.length)%tabs.length, true);
+    });
+  });
+  pick(0);
+  function ease2(t){return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2}
+  $$('.ba').forEach(function(el){
+    var p = 50, raf = 0, dragging = false;
+    function set(v){
+      p = Math.max(0,Math.min(100,v));
+      el.style.setProperty('--p', p+'%');
+      el.setAttribute('aria-valuenow', Math.round(p));
+    }
+    function cancel(){ if(raf){cancelAnimationFrame(raf);raf=0;} }
+    function fromEvent(e){ var r = el.getBoundingClientRect(); set((e.clientX-r.left)/r.width*100); }
+    el.addEventListener('pointerdown', function(e){
+      cancel(); dragging = true; el.setPointerCapture(e.pointerId); fromEvent(e);
+    });
+    el.addEventListener('pointermove', function(e){ if(dragging) fromEvent(e); });
+    function end(){dragging=false}
+    el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
+    el.addEventListener('keydown', function(e){
+      var d = {ArrowLeft:-5,ArrowRight:5}[e.key];
+      if(e.key==='Home'){e.preventDefault();cancel();set(0);}
+      else if(e.key==='End'){e.preventDefault();cancel();set(100);}
+      else if(d){e.preventDefault();cancel();set(p+d);}
+    });
+    if(reduce || !hasIO){ set(50); return; }
+    set(100);
+    var sio = new IntersectionObserver(function(es){
+      if(!es[0].isIntersecting) return;
+      sio.disconnect();
+      var t0 = performance.now();
+      (function step(now){
+        var t = now-t0;
+        if(t<1300) set(100-92*ease2(t/1300));
+        else if(t<2300) set(8+42*ease2((t-1300)/1000));
+        else {set(50);raf=0;return;}
+        raf = requestAnimationFrame(step);
+      })(t0);
+    },{threshold:0.5});
+    sio.observe(el);
+  });
+
+  /* who we work for */
+  var colors = ['#2f6f8f','#2d5a47','#7b62b8'], ci = 0;
+  $$('.word').forEach(function(w){
+    w.addEventListener('mouseenter', function(){ w.style.color = colors[ci++%3]; w.classList.add('hot'); });
+    w.addEventListener('mouseleave', function(){ w.style.color = ''; w.classList.remove('hot'); });
+  });
+
+  /* contact form (posts to Formspree) */
+  var form = $('#quote'), errBox = $('#formError'), sendBtn = $('.submit', form);
+  function showError(msg){ errBox.textContent = msg; errBox.hidden = false; }
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    errBox.hidden = true;
+    var fd = new FormData(form);
+    if(!String(fd.get('first')).trim() || !(String(fd.get('email')).trim() || String(fd.get('phone')).trim())){
+      showError('Please add your first name and an email or phone number so we can reach you.');
+      return;
+    }
+    sendBtn.disabled = true; sendBtn.textContent = 'Sending...';
+    fetch(form.action, {method:'POST', body:fd, headers:{'Accept':'application/json'}})
+      .then(function(r){
+        if(!r.ok) throw new Error('bad response');
+        form.style.display = 'none';
+        var t = $('#thanks'); t.classList.add('show'); t.focus();
+      })
+      .catch(function(){
+        showError('Sorry, that did not go through. Please call 703-869-5957 or email pressurewash911inc@gmail.com.');
+        sendBtn.disabled = false; sendBtn.textContent = 'Submit';
+      });
+  });
+
+  /* hero grime wipe */
+  var hero = $('#hero'), hint = $('#hint');
+  var cv = document.createElement('canvas'), fx = document.createElement('canvas');
+  cv.className = 'grime'; fx.className = 'fx';
+  cv.setAttribute('aria-hidden','true'); fx.setAttribute('aria-hidden','true');
+  hero.insertBefore(cv, hint); hero.insertBefore(fx, hint);
+  var g = cv.getContext('2d'), f = fx.getContext('2d');
+  var W=0,H=0,dpr=1,brush=null,R=45;
+  var COLS=30, ROWS=18, cells=new Uint8Array(COLS*ROWS), done=0, cleared=false;
+  var drops=[], inView=true, demo=false, demoS=0, lastReal=null, lastDemo=null;
+
+  function rnd(a,b){return a+Math.random()*(b-a)}
+  function paintGrime(){
+    g.globalCompositeOperation='source-over';
+    g.fillStyle='#625e51'; g.fillRect(0,0,W,H);
+    var i,x,y,r,gr;
+    for(i=0;i<46;i++){
+      x=rnd(0,W);y=rnd(0,H);r=rnd(60,200);
+      gr=g.createRadialGradient(x,y,0,x,y,r);
+      var dark=i%2===0;
+      gr.addColorStop(0, dark?'rgba(38,34,26,.38)':'rgba(160,142,104,.32)');
+      gr.addColorStop(1, dark?'rgba(38,34,26,0)':'rgba(160,142,104,0)');
+      g.fillStyle=gr; g.fillRect(x-r,y-r,r*2,r*2);
+    }
+    var n=Math.round(W*H/150);
+    for(i=0;i<n;i++){
+      g.fillStyle = Math.random()<.5?'rgba(30,26,20,'+rnd(.2,.5)+')':'rgba(190,170,130,'+rnd(.15,.4)+')';
+      var s=rnd(.8,2.8); g.fillRect(rnd(0,W),rnd(0,H),s,s);
+    }
+  }
+  function buildBrush(){
+    brush=document.createElement('canvas'); brush.width=brush.height=Math.round(R*2*dpr);
+    var b=brush.getContext('2d'), c=R*dpr, gr=b.createRadialGradient(c,c,0,c,c,c);
+    gr.addColorStop(0,'rgba(0,0,0,1)'); gr.addColorStop(.55,'rgba(0,0,0,.85)'); gr.addColorStop(1,'rgba(0,0,0,0)');
+    b.fillStyle=gr; b.fillRect(0,0,c*2,c*2);
+  }
+  function size(){
+    var r=hero.getBoundingClientRect(), nw=Math.round(r.width), nh=Math.round(r.height);
+    if(nw===W && nh===H) return;
+    var old=null;
+    if(W && !cleared){ old=document.createElement('canvas'); old.width=cv.width; old.height=cv.height; old.getContext('2d').drawImage(cv,0,0); }
+    dpr=Math.min(window.devicePixelRatio||1,2);
+    W=nw;H=nh;
+    cv.width=fx.width=Math.round(W*dpr); cv.height=fx.height=Math.round(H*dpr);
+    g.setTransform(dpr,0,0,dpr,0,0); f.setTransform(dpr,0,0,dpr,0,0);
+    if(old){ g.save(); g.setTransform(1,0,0,1,0,0); g.drawImage(old,0,0,cv.width,cv.height); g.restore(); }
+    else paintGrime();
+    buildBrush();
+  }
+  size();
+  if('ResizeObserver' in window) new ResizeObserver(size).observe(hero); else window.addEventListener('resize', size);
+  hint.classList.add('show');
+
+  function spray(x,y){
+    if(drops.length>360) return;
+    var n=2+Math.floor(Math.random()*3);
+    for(var i=0;i<n;i++) drops.push({x:x+rnd(-18,18),y:y+rnd(-18,18),vx:rnd(-90,90),vy:rnd(-110,-10),r:rnd(2.5,5),age:0,life:rnd(.35,.8)});
+  }
+  function mark(x,y){
+    var cw=W/COLS, ch=H/ROWS, rr=R*.75;
+    var c0=Math.max(0,Math.floor((x-rr)/cw)), c1=Math.min(COLS-1,Math.floor((x+rr)/cw));
+    var r0=Math.max(0,Math.floor((y-rr)/ch)), r1=Math.min(ROWS-1,Math.floor((y+rr)/ch));
+    for(var r=r0;r<=r1;r++) for(var c=c0;c<=c1;c++){
+      var dx=(c+.5)*cw-x, dy=(r+.5)*ch-y;
+      if(dx*dx+dy*dy<=rr*rr+cw*ch*.25 && !cells[r*COLS+c]){cells[r*COLS+c]=1;done++;}
+    }
+  }
+  function stamp(x,y,real){
+    g.globalCompositeOperation='destination-out';
+    g.drawImage(brush,x-R,y-R,R*2,R*2);
+    g.globalCompositeOperation='source-over';
+    if(real){ mark(x,y); }
+    if(Math.random()<.9) spray(x,y);
+  }
+  function stroke(prev,x,y,real){
+    if(prev){
+      var dx=x-prev.x, dy=y-prev.y, d=Math.sqrt(dx*dx+dy*dy), n=Math.max(1,Math.ceil(d/10));
+      for(var i=1;i<=n;i++) stamp(prev.x+dx*i/n, prev.y+dy*i/n, real);
+    } else stamp(x,y,real);
+    if(real) check();
+  }
+  function check(){
+    var pct=done/(COLS*ROWS);
+    if(pct>=.12) hint.classList.remove('show');
+    if(pct>=.4) finish();
+  }
+  function finish(){
+    if(cleared) return;
+    cleared=true; hint.classList.remove('show'); demo=false;
+    cv.classList.add('gone');
+    setTimeout(function(){ cv.remove(); }, reduce?50:600);
+    hero.removeEventListener('pointermove',onMove);
+    hero.removeEventListener('pointerdown',onDown);
+  }
+  function pt(e){ var r=hero.getBoundingClientRect(); return {x:e.clientX-r.left,y:e.clientY-r.top}; }
+  function stopDemo(){ demo=false; lastDemo=null; }
+  function onMove(e){ stopDemo(); var p=pt(e); stroke(lastReal,p.x,p.y,true); lastReal=p; }
+  function onDown(e){ stopDemo(); var p=pt(e); lastReal=null; stroke(null,p.x,p.y,true); lastReal=p; }
+  function onEnd(){ lastReal=null; }
+  hero.addEventListener('pointermove',onMove);
+  hero.addEventListener('pointerdown',onDown);
+  hero.addEventListener('pointerup',onEnd);
+  hero.addEventListener('pointercancel',onEnd);
+  hero.addEventListener('pointerleave',onEnd);
+  /* keyboard users cannot wipe, so focus inside the hero clears the grime */
+  hero.addEventListener('focusin', finish);
+
+  if(hasIO) new IntersectionObserver(function(es){inView=es[0].isIntersecting},{threshold:0}).observe(hero);
+
+  if(!reduce) setTimeout(function(){ if(!cleared && !lastReal){demo=true;demoS=0;lastDemo=null;} }, 700);
+
+  function drawDrop(d){
+    var t=d.age/d.life, a=(1-t)*(1-t)*.5;
+    f.globalAlpha=a;
+    f.beginPath(); f.arc(d.x,d.y,d.r*(1-t*.4),0,6.2832);
+    f.fillStyle='rgba(255,255,255,.35)'; f.fill();
+    f.lineWidth=1; f.strokeStyle='#2d5a47'; f.stroke();
+    f.globalAlpha=1;
+  }
+  var lastT=0, nextAmbient=0;
+  function frame(ts){
+    requestAnimationFrame(frame);
+    if(!inView || document.hidden){lastT=ts;return;}
+    var dt=Math.min((ts-lastT)/1000||0,.05); lastT=ts;
+    if(demo && !cleared){
+      var leg=W+40, L=leg*2, prevS=demoS;
+      demoS+=1000*dt;
+      if(demoS>=L){demo=false;lastDemo=null;}
+      else{
+        var s=demoS<leg?demoS:demoS-leg, x,y;
+        if(demoS<leg){x=-20+s;y=H-45+Math.sin(s/55)*16;} else {x=W+20-s;y=45+Math.sin(s/55)*16;}
+        if(prevS<leg && demoS>=leg) lastDemo=null;
+        stroke(lastDemo,x,y,false); lastDemo={x:x,y:y};
+      }
+    }
+    if(!reduce && ts>nextAmbient){
+      nextAmbient=ts+rnd(110,260);
+      if(drops.length<360) drops.push({x:rnd(0,W),y:-6,vx:rnd(-8,8),vy:rnd(20,60),r:rnd(2.5,4.5),age:0,life:rnd(1.2,2.2)});
+    }
+    f.clearRect(0,0,W,H);
+    for(var i=drops.length-1;i>=0;i--){
+      var d=drops[i];
+      d.age+=dt; if(d.age>=d.life||d.y>H+10){drops.splice(i,1);continue;}
+      var k=Math.max(0,1-dt*3); d.vx*=k; d.vy=d.vy*k+90*dt; d.x+=d.vx*dt; d.y+=d.vy*dt;
+      drawDrop(d);
+    }
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
